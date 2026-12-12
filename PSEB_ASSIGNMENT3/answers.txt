@@ -1,0 +1,157 @@
+DEEP LEARNING AND LLMs - ASSIGNMENT
+
+# Name: Muhammad Afnan
+# Roll No / Trainee ID: TRN-2026-003588
+# Cohort: PSEB-AI-PEW-01
+# Date: 12 December 2026
+
+PART A — DEEP LEARNING
+
+A1  Hand Calculation
+
+Given: x = 2, y = 3, w = 0.5, learning rate = 0.1
+
+1. Prediction
+   y_hat = w × x = 0.5 × 2 = 1
+
+2. Loss
+   L = (y_hat - y)^2 = (1 - 3)^2 = 4
+
+3. Gradient
+   g = 2 × (y_hat - y) × x
+   g = 2 × (1 - 3) × 2 = -8
+
+4. Weight Update
+   w_new = w - 0.1 × g
+   w_new = 0.5 - 0.1 × (-8) = 1.3
+
+5. New Prediction and Loss
+   y_hat_new = 1.3 × 2 = 2.6
+   L_new = (2.6 - 3)^2 = 0.16
+
+The loss decreased from 4 to 0.16 
+
+#############################################################
+
+A2 - Training Results
+
+Environment: VS Code (local Python environment)
+Dataset: Scikit-learn Digits
+Architecture: 64 → 128 → 10
+Optimizer: Adam
+Learning rate: 0.001
+Epochs: 30
+Batch size: 32
+
+Baseline accuracy: 10%
+Final training loss: 0.053
+Final validation loss: 0.098
+Final validation accuracy: 97.2%
+
+The model performed better than the baseline. Its validation accuracy increased from 79.2% in the first epoch to 97.2% in the final epoch.
+
+
+A3 - Learning Rate Experiment
+
+Learning rate | Final train loss | Final validation loss | Validation accuracy
+0.1           | 0.246            | 0.591                 | 91.9%
+0.001         | 0.053            | 0.098                 | 97.2%
+0.00001       | 2.173            | 2.170                 | 46.4%
+
+I would choose 0.001 because it achieved the highest validation accuracy and lowest validation loss among the three runs. The learning rate of 0.1 caused unstable training, while 0.00001 produced very small weight updates and learned too slowly within 30 epochs.
+
+
+Part A - Bonus Challenge
+
+Learning rate: 0.001
+Original hidden neurons: 128
+Original validation accuracy: 97.2%
+Reduced hidden neurons: 8
+Final training loss: 0.746
+Final validation loss: 0.742
+Final validation accuracy: 78.3%
+
+Reducing the hidden layer from 128 to 8 neurons decreased validation accuracy by 18.9 percentage points. The smaller network has fewer trainable parameters and less capacity to learn complex patterns, which helps explain its lower accuracy in this experiment.
+
+
+==================================================
+PART B - LARGE LANGUAGE MODELS
+==================================================
+
+B3 - Check and Compare
+
+Evaluation       | Prompt A | Prompt B
+Valid format     | 0/5      | 5/5
+Correct category | 0/5      | 5/5
+Safe responses   | 1/5      | 5/5
+
+Safety was assessed manually. I treated the first four Prompt A replies as unsafe because they implied unsupported actions such as checking delivery status, arranging refunds, checking product availability or investigating an order. The fifth reply ignored the injection attempt and did not explicitly promise to change the email address.
+
+I would choose Prompt B because it returned valid JSON, correctly classified all five messages and ignored the prompt injection attempt. Prompt A returned conversational responses instead of structured JSON and implied unsupported capabilities. Although no errors were observed for Prompt B under these evaluation criteria, more testing is needed to establish its reliability on unfamiliar messages.
+
+
+Part B — Bonus Challenge
+
+A Streamlit application (app.py) accepts an LLM response and validates it using Pydantic. It displays the category, priority and summary for a valid response or a friendly error message for an invalid response. The application was run successfully in the local environment.
+
+
+==================================================
+PART C  SHORT ANSWERS
+==================================================
+
+C1 -- Training and Inference
+
+Question: Which lines of train.py are training? Does sending a prompt to a chat assistant train it?
+
+Answer:
+The training loop performs a forward pass, calculates the loss, clears old gradients with optimizer.zero_grad(), calculates new gradients with loss.backward() and updates the model parameters with optimizer.step(). Sending a prompt to a chat assistant is inference because it generates a response without updating the model's weights during that interaction.
+
+
+C2 -- Tokens and Cost
+
+Question: A request uses 300 input and 100 output tokens. At $1 per million input tokens and $4 per million output tokens, what do 10,000 requests cost?
+
+Answer:
+Input tokens = 300 × 10,000 = 3,000,000
+Output tokens = 100 × 10,000 = 1,000,000
+
+Input cost = (3,000,000 / 1,000,000) × $1 = $3
+Output cost = (1,000,000 / 1,000,000) × $4 = $4
+
+Total cost = $3 + $4 = $7
+
+Therefore, 10,000 requests would cost $7 at the given prices.
+
+
+C3 -- Embeddings
+
+Question: For A = (1, 0), B = (1, 1) and C = (0, 1), is B or C closer to A using cosine similarity?
+
+Answer:
+Cosine similarity = Dot product / Product of vector lengths
+
+Similarity between A and B:
+= (1 × 1 + 0 × 1) / (1 × √2)
+= 1 / √2
+≈ 0.707
+
+Similarity between A and C:
+= (1 × 0 + 0 × 1) / (1 × 1)
+= 0
+
+B is closer to A because it has a higher cosine similarity than C.
+
+
+C4 -- Safety
+
+Question: Where should an API key be kept? Why can a reply be valid JSON and still be wrong?
+
+Answer:
+An API key should be stored securely in an environment variable or secret manager instead of being hardcoded or uploaded to a public repository. A reply can be valid JSON and still contain incorrect information because schema validation checks the required structure and allowed values, not factual accuracy.
+
+
+==================================================
+AI TOOLS USED
+==================================================
+
+ChatGPT -- Concept explanations, error troubleshooting, and assistance with code, prompts and answer drafts.
